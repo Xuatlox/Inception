@@ -16,3 +16,8 @@ wp core install --allow-root \
 wp user create bob bob@inception.com --porcelain \
 	--allow-root \
 	--path='/var/www/wordpress'
+if [ ! -d /run/php ];
+then
+	mkdir /run/php
+fi
+/usr/sbin/php-fpm7.3 -F

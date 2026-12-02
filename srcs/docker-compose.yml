@@ -7,11 +7,9 @@ services:
       mariadb
     networks:
       - inception
-    depends on:
-      - wordpress
     build:
       context: requirements/mariadb
-    dockerfile: Dockerfile
+      dockerfile: Dockerfile
     env_file: .env
     volumes:
       - mariadb:/var/lib/mysql
@@ -23,11 +21,11 @@ services:
     container_name: nginx
     networks:
       - inception
-    depends on:
+    depends_on:
       - wordpress
     build:
       context: requirements/nginx
-    dockerfile: Dockerfile
+      dockerfile: Dockerfile
     env_file: .env
     volumes:
       - wordpress:/var/www/wordpress
@@ -39,11 +37,11 @@ services:
     container_name: wordpress
     networks:
       - inception
-    depends on:
+    depends_on:
       - mariadb
     build:
       context: requirements/wordpress
-    dockerfile: Dockerfile
+      dockerfile: Dockerfile
     env_file: .env
     volumes:
       - wordpress:/var/www/wordpress
@@ -58,14 +56,14 @@ volumes:
     driver_opts:
       type: 'none'
       o: 'bind'
-      device: '/Users/ansimonn/data/wordpress'
+      device: '/home/ansimonn/data/wordpress'
 
   mariadb:
     driver: local
     driver_opts:
       type: 'none'
       o: 'bind'
-      device: '/Users/ansimonn/data/mariadb'
+      device: '/home/ansimonn/data/mariadb'
 
 networks:
   inception:

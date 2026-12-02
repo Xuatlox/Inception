@@ -10,7 +10,6 @@ COPY /conf/php-fpm.conf /etc/php/8.4/fpm
 RUN wget https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar
 RUN chmod +x wp-cli.phar
 RUN mv wp-cli.phar /usr/local/bin/wp
-COPY /tools/auto_config.sh .
-RUN chmod +x auto_config.sh
-ENTRYPOINT ["./auto_config.sh"]
-RUN /usr/sbin/php-fpm7.3 -F
+COPY /tools/auto_config.sh /tmp/auto_config.sh
+RUN chmod +x /tmp/auto_config.sh
+ENTRYPOINT ["./tmp/auto_config.sh"]
